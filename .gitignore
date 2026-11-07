@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+.env
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Uploads (user data - never commit)
+uploads/
+*.h5
+*.pkl
+
+# ML datasets (too large)
+ml/datasets/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Local secrets (generated VAPID keys)
+backend/instance/
+
+# Crash dumps / local test artefacts
+core
+*.log
+.pytest_cache/

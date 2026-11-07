@@ -1,0 +1,65 @@
+"""Recycling guide content: metal and glass."""
+
+GUIDES_DATA = {
+    'metal': {
+        'material_type': 'Aluminium Cans and Steel Containers',
+        'is_recyclable': True,
+        'items_included': ['aluminium cans', 'steel/tin cans', 'bottle caps', 'foil', 'steel utensils', 'empty aerosol cans'],
+        'preparation_steps': [
+            'Rinse food and drink containers',
+            'Do not crush aluminium cans if collected loose',
+            'Remove lids from steel cans and place them inside the can',
+            'Empty aerosol cans fully before recycling',
+            'Place in the metal/dry recycling collection, or sell to a scrap dealer',
+        ],
+        'can_recycle': ['Rinsed aluminium and steel cans', 'Clean foil', 'Steel/aluminium utensils and scrap'],
+        'cannot_recycle': ['Non-empty aerosol cans (fire risk)', 'Paint cans with wet paint', 'Sharps or needles'],
+        'what_to_avoid': [
+            'Recycling non-empty aerosol cans (fire risk)',
+            'Placing sharps or needles in recycling',
+            'Recycling paint cans with wet paint',
+        ],
+        'common_mistakes': ['Throwing away clean metal scrap instead of selling/recycling it', 'Mixing metal with general waste'],
+        'disposal_locations': ['Household dry-recycling collection', 'Scrap metal dealer / kabadiwala', 'Container deposit return points'],
+        'where_to_recycle': 'Household dry recycling collection. Scrap metal dealers are a good option for larger volumes.',
+        'recycled_products': ['New cans', 'Car parts', 'Building materials', 'Appliances'],
+        'environmental_benefits': 'Metals such as aluminium and steel can be recycled repeatedly without losing quality, and recycling scrap metal avoids energy-intensive ore extraction.',
+        'region_notes': {
+            'general': 'Clean metal has resale value almost everywhere — avoid putting it in general waste.',
+            'IN': 'Metal scrap (cans, utensils, wiring) is actively bought by kabadiwalas/scrap dealers and has one of the highest resale values among household dry waste.',
+            'AU': 'Collected in the yellow-lid kerbside bin; eligible beverage containers can also be returned via container deposit scheme reverse vending machines.',
+        },
+        'sources': [],
+    },
+    'glass': {
+        'material_type': 'Glass Bottles and Jars',
+        'is_recyclable': True,
+        'items_included': ['glass bottles', 'glass jars', 'broken glass', 'mirrors', 'drinking glasses'],
+        'preparation_steps': [
+            'Rinse bottles and jars thoroughly',
+            'Remove metal lids and recycle them separately as metal',
+            'Separate by colour if required locally',
+            'Handle carefully to avoid breakage and injury',
+            'Place in the designated glass bin or collection point',
+        ],
+        'can_recycle': ['Rinsed glass bottles and jars (lids removed)'],
+        'cannot_recycle': ['Broken glass in standard recycling bins (wrap and dispose separately)',
+                             'Ceramics, Pyrex and window glass (different composition)', 'Light bulbs, mirrors and tube lights'],
+        'what_to_avoid': [
+            'Mixing broken glass into kerbside bottle recycling without wrapping it',
+            'Recycling ceramic, Pyrex, or window glass with bottle glass',
+            'Recycling light bulbs or mirrors in the glass stream',
+        ],
+        'common_mistakes': ['Putting a whole broken glass bottle loose in the recycling bin', 'Assuming all glass (mirrors, bulbs) is the same recyclable type'],
+        'disposal_locations': ['Household glass/dry recycling collection', 'Glass drop-off or container-deposit points', 'Scrap glass/bottle buyer'],
+        'where_to_recycle': 'Household glass collection where available, or a general dry-recycling / drop-off point. Wrap broken glass safely before disposal.',
+        'recycled_products': ['New glass bottles and jars', 'Crushed glass for road base', 'Fibreglass insulation'],
+        'environmental_benefits': 'Glass can be melted down and reformed indefinitely without losing quality, reducing the need for new raw silica, soda ash and limestone.',
+        'region_notes': {
+            'general': 'Broken glass should always be wrapped before disposal to protect waste handlers.',
+            'IN': 'Intact glass bottles are often collected by kabadiwalas for reuse/resale; broken glass should be wrapped in paper/cloth and marked before placing with dry waste to avoid injuring waste pickers.',
+            'AU': 'Many councils provide a separate glass bin; container-deposit scheme reverse vending machines also accept eligible bottles.',
+        },
+        'sources': [],
+    },
+}

@@ -1,0 +1,22 @@
+{
+  "categories": [
+    "battery",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "paper",
+    "plastic",
+    "rubber",
+    "textile",
+    "trash"
+  ],
+  "num_classes": 10,
+  "dataset_name": "merged_v3 (TrashNet + Garbage-Classification-12 + CC-BY tyres + ImageNet erasers; 10 classes)",
+  "dataset_size": 10943,
+  "test_size": 1642,
+  "test_accuracy": 0.915347158908844,
+  "architecture": "MobileNetV2 Transfer Learning",
+  "img_size": 224,
+  "input_scale": "[0,1] float32 RGB"
+}

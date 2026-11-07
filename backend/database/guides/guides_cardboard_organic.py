@@ -1,0 +1,67 @@
+"""Recycling guide content: cardboard and organic (wet) waste."""
+
+GUIDES_DATA = {
+    'cardboard': {
+        'material_type': 'Corrugated Cardboard and Paperboard Boxes',
+        'is_recyclable': True,
+        'items_included': ['delivery boxes', 'cereal boxes', 'egg cartons', 'pizza boxes (clean)', 'tetra pak cartons'],
+        'preparation_steps': [
+            'Empty the box and remove packing fillers (polystyrene, bubble wrap)',
+            'Remove excess plastic tape and shipping labels where practical',
+            'Flatten boxes to save space',
+            'Keep cardboard dry — wet fibres are lower quality',
+            'Place in dry recycling, or sell flattened cardboard to a scrap buyer',
+        ],
+        'can_recycle': ['Clean, dry cardboard boxes', 'Paperboard (cereal/shoe boxes)', 'Clean sections of a pizza box'],
+        'cannot_recycle': ['Food-soiled or greasy cardboard (e.g. pizza box base with oil stains)',
+                             'Wax-coated or plastic/foil-laminated boxes', 'Cardboard bagged inside plastic bags'],
+        'what_to_avoid': [
+            'Recycling heavily grease-stained cardboard with dry cardboard',
+            'Recycling wax-coated or foil-laminated boxes',
+            'Bagging flattened cardboard inside plastic bags',
+        ],
+        'common_mistakes': ['Putting a whole greasy pizza box in recycling instead of tearing off the clean lid',
+                             'Leaving tape and labels on in bulk collection (usually fine in small amounts but check locally)'],
+        'disposal_locations': ['Household dry recycling collection', 'Retailer/supermarket cardboard drop-off', 'Kabadiwala/scrap dealer'],
+        'where_to_recycle': 'Household dry recycling bin for small amounts; retailers and transfer stations often take bulk cardboard.',
+        'recycled_products': ['New cardboard boxes', 'Paperboard packaging', 'Egg cartons', 'Paper-based insulation'],
+        'environmental_benefits': 'Recycling cardboard returns fibre to production, reducing demand for virgin wood pulp and keeping bulky packaging out of landfill.',
+        'region_notes': {
+            'general': 'Tear off and bin only the clean parts of greasy items such as pizza boxes.',
+            'IN': 'Cardboard/cartons are valuable dry waste — flattened, clean cardboard is routinely bought by kabadiwalas by weight. Tetra Pak-type cartons should be rinsed and flattened before handing over.',
+            'AU': 'Collected in the yellow-lid kerbside bin; large volumes can be taken to council transfer stations.',
+        },
+        'sources': ['India: Solid Waste Management Rules, 2016 (MoEFCC)'],
+    },
+    'organic': {
+        'material_type': 'Food Scraps and Garden/Wet Waste',
+        'is_recyclable': True,
+        'items_included': ['food scraps', 'tea leaves', 'coconut shell', 'vegetable peels', 'garden clippings', 'eggshells'],
+        'preparation_steps': [
+            'Separate food scraps from packaging, plastic bags and labels',
+            'Use a wet-waste/green bin if your municipality provides one',
+            'Line kitchen bins only with approved compostable liners or newspaper',
+            'For home composting, mix "greens" (scraps, fresh clippings) with "browns" (dry leaves, shredded cardboard)',
+            'Keep compost moist and turn it regularly',
+        ],
+        'can_recycle': ['Fruit and vegetable scraps', 'Tea leaves and coffee grounds', 'Garden clippings', 'Eggshells, coconut shells'],
+        'cannot_recycle': ['Plastic bags, including those labelled "biodegradable" unless locally accepted',
+                             'Meat/dairy/oily food in simple home compost (attracts pests)', 'Treated timber, diseased or weedy plants'],
+        'what_to_avoid': [
+            'Putting plastic bags (even "biodegradable" ones) in the wet-waste bin',
+            'Mixing wet/organic waste with dry recyclables — it contaminates paper, cardboard and metal',
+            'Composting meat, dairy or oily food in a basic home compost bin',
+        ],
+        'common_mistakes': ['Mixing dry and wet waste in one bin', 'Using non-compostable plastic bin liners for food waste'],
+        'disposal_locations': ['Municipal wet-waste/green bin', 'Home compost bin or worm farm', 'Community composting facility'],
+        'where_to_recycle': 'Municipal organics/green bin where available, or home composting/community composting.',
+        'recycled_products': ['Compost and soil conditioner', 'Mulch', 'Biogas from anaerobic digestion facilities'],
+        'environmental_benefits': 'Organic waste in landfill decomposes without oxygen and releases methane; composting instead returns nutrients to soil and diverts significant waste volume from landfill.',
+        'region_notes': {
+            'general': 'Keep wet waste separate from dry recyclables at the source — mixing contaminates both streams.',
+            'IN': 'The Solid Waste Management Rules, 2016 require households to segregate waste at source into wet (biodegradable), dry, and domestic hazardous categories. Many municipalities provide a green bin for wet waste and a blue bin for dry waste — use them accordingly.',
+            'AU': 'Many councils provide a green-lid food and garden organics (FOGO) bin alongside home composting and worm farms.',
+        },
+        'sources': ['India: Solid Waste Management Rules, 2016 (MoEFCC)'],
+    },
+}

@@ -1,0 +1,72 @@
+{
+  "measured_at": "2026-11-07T09:14:16+00:00",
+  "base": "http://localhost:5000",
+  "api": {
+    "GET /api/insights/dashboard": {
+      "n": 20,
+      "median_ms": 4.4,
+      "p95_ms": 6.4,
+      "min_ms": 3.9,
+      "max_ms": 6.7
+    },
+    "GET /api/history/": {
+      "n": 20,
+      "median_ms": 4.1,
+      "p95_ms": 4.9,
+      "min_ms": 3.9,
+      "max_ms": 4.9
+    },
+    "GET /api/recycling/guides": {
+      "n": 20,
+      "median_ms": 3.2,
+      "p95_ms": 3.5,
+      "min_ms": 2.5,
+      "max_ms": 5.3
+    },
+    "GET /api/admin/overview": {
+      "n": 20,
+      "median_ms": 13.6,
+      "p95_ms": 16.3,
+      "min_ms": 12.6,
+      "max_ms": 18.8
+    },
+    "GET /api/admin/analytics": {
+      "n": 20,
+      "median_ms": 10.6,
+      "p95_ms": 13.0,
+      "min_ms": 9.3,
+      "max_ms": 13.2
+    }
+  },
+  "notes": [
+    "Inference = upload + validation + 3-view TTA CNN + OOD check + DB insert, sequential, CPU only.",
+    "Dev server (Flask threaded, SQLite). Production would use gunicorn + MySQL; numbers are indicative, not a load test."
+  ],
+  "first_prediction_ms_including_model_load_if_cold": 182.5,
+  "inference_end_to_end": {
+    "n": 10,
+    "median_ms": 216.5,
+    "p95_ms": 234.8,
+    "min_ms": 202.5,
+    "max_ms": 246.8
+  },
+  "concurrent_5_clients_dashboard": {
+    "n": 50,
+    "median_ms": 22.3,
+    "p95_ms": 31.8,
+    "min_ms": 4.6,
+    "max_ms": 35.7,
+    "requests": 50,
+    "throughput_rps": 214.5
+  },
+  "concurrent_10_clients_dashboard": {
+    "n": 100,
+    "median_ms": 47.1,
+    "p95_ms": 63.4,
+    "min_ms": 22.3,
+    "max_ms": 74.6,
+    "requests": 100,
+    "throughput_rps": 199.8
+  },
+  "cleanup_status": 200
+}

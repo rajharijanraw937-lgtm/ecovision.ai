@@ -1,0 +1,31 @@
+import os
+from datetime import timedelta
+
+class BaseConfig:
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-change-in-prod')
+    JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'jwt-secret-change-in-prod')
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=24)
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', 'uploads')
+    MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 16 * 1024 * 1024))
+    MODEL_PATH = os.environ.get('MODEL_PATH', 'ml/saved_models/waste_classifier_v2.h5')
+    ALLOWED_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp'}
+
+class DevelopmentConfig(BaseConfig):
+    DEBUG = True
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        'DATABASE_URL',
+        'mysql+pymysql://root:password@localhost:3306/ecovision_db'
+    )
+
+class ProductionConfig(BaseConfig):
+    DEBUG = False
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+
+class TestingConfig(BaseConfig):
+    TESTING = True
+    NOTIFY_SYNC = True
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
+    JWT_SECRET_KEY = 'test-secret'
+    RATELIMIT_ENABLED = False  # tests create many accounts quickly; tests/backend/test_rate_limits.py turns it on

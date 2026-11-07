@@ -1,0 +1,22 @@
+{
+  "categories": [
+    "battery",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "paper",
+    "plastic",
+    "textile",
+    "trash"
+  ],
+  "num_classes": 9,
+  "dataset_name": "Merged: TrashNet (garythung/trashnet) + Garbage Classification 12-class (HF UdaraChamidu, license unstated - academic use)",
+  "dataset_size": 9943,
+  "test_size": 1492,
+  "test_accuracy": 0.9262734651565552,
+  "architecture": "MobileNetV2 Transfer Learning",
+  "img_size": 224,
+  "input_scale": "[0,1] float32 RGB",
+  "training_epochs": "10 head + 5 fine-tune (early stopping)"
+}

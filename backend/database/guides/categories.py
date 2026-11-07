@@ -1,0 +1,26 @@
+"""Waste category metadata for all supported classes."""
+
+ALL_CATEGORIES = [
+    {'name': 'plastic', 'display_name': 'Plastic', 'color_code': '#3B82F6', 'icon': 'bottle', 'is_recyclable': True,
+     'description': 'Plastic materials including bottles, containers, and packaging'},
+    {'name': 'paper', 'display_name': 'Paper', 'color_code': '#F59E0B', 'icon': 'file', 'is_recyclable': True,
+     'description': 'Paper materials including newspaper, magazines, and office paper'},
+    {'name': 'metal', 'display_name': 'Metal', 'color_code': '#6B7280', 'icon': 'can', 'is_recyclable': True,
+     'description': 'Metal items including aluminium cans, steel containers'},
+    {'name': 'glass', 'display_name': 'Glass', 'color_code': '#10B981', 'icon': 'wine', 'is_recyclable': True,
+     'description': 'Glass bottles and jars'},
+    {'name': 'cardboard', 'display_name': 'Cardboard', 'color_code': '#D97706', 'icon': 'box', 'is_recyclable': True,
+     'description': 'Cardboard boxes and packaging'},
+    {'name': 'organic', 'display_name': 'Organic', 'color_code': '#16A34A', 'icon': 'leaf', 'is_recyclable': True,
+     'description': 'Food waste and garden/wet materials for composting'},
+    {'name': 'textile', 'display_name': 'Textile', 'color_code': '#8B5CF6', 'icon': 'shirt', 'is_recyclable': True,
+     'description': 'Clothing and fabric items'},
+    {'name': 'e_waste', 'display_name': 'Electronic Waste', 'color_code': '#0EA5E9', 'icon': 'cpu', 'is_recyclable': True,
+     'description': 'Phones, laptops, chargers and other electronics'},
+    {'name': 'battery', 'display_name': 'Battery', 'color_code': '#DC2626', 'icon': 'battery', 'is_recyclable': True,
+     'description': 'Household, device and power-bank batteries'},
+    {'name': 'rubber', 'display_name': 'Rubber', 'color_code': '#1F2937', 'icon': 'circle', 'is_recyclable': True,
+     'description': 'Tyres, tubes, slippers, gloves, erasers and other rubber items'},
+    {'name': 'trash', 'display_name': 'General Waste', 'color_code': '#EF4444', 'icon': 'trash', 'is_recyclable': False,
+     'description': 'Mixed or contaminated waste that cannot be recycled'},
+]

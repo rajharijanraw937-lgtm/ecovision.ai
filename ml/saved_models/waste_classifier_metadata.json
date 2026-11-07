@@ -1,0 +1,18 @@
+{
+  "categories": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "num_classes": 6,
+  "dataset_name": "TrashNet (garythung/trashnet, dataset-resized)",
+  "dataset_size": 2527,
+  "test_size": 380,
+  "test_accuracy": 0.8736842274665833,
+  "architecture": "MobileNetV2 Transfer Learning",
+  "img_size": 224,
+  "input_scale": "[0,1] float32 RGB"
+}
