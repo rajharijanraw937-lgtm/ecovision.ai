@@ -12,7 +12,8 @@ export default function NotificationBell() {
     const load = () => api.get('/notifications/unread-count').then(r => setCount(r.data.data?.unread_count || 0)).catch(() => {})
     load()
     const id = setInterval(load, 60000)
-    return () => clearInterval(id)
+    window.addEventListener('notifications-changed', load)
+    return () => { clearInterval(id); window.removeEventListener('notifications-changed', load) }
   }, [location.pathname])
 
   return (

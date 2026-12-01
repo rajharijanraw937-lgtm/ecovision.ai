@@ -37,6 +37,7 @@ export default function Notifications() {
     try { await api.delete(`/notifications/${id}`); setItems(xs => xs.filter(x => x.id !== id)) } catch { setError('Failed to delete.') }
   }
   const unread = items.filter(i => !i.is_read).length
+  useEffect(() => { window.dispatchEvent(new Event('notifications-changed')) }, [unread])
 
   return (
     <div>
