@@ -1,4 +1,4 @@
-import { Scan, Camera, MapPin, Recycle, BarChart3, BookOpen, Shield, Mail } from 'lucide-react'
+import { Scan, Camera, MapPin, Recycle, BarChart3, BookOpen, Shield } from 'lucide-react'
 
 export function HowItWorks() {
   const steps = [
@@ -58,6 +58,7 @@ export function WasteCategories() {
     { name: 'Cardboard', color: '#D97706', desc: 'Boxes, packaging' },
     { name: 'Organic', color: '#16A34A', desc: 'Food waste, garden materials' },
     { name: 'Textile', color: '#8B5CF6', desc: 'Clothing, fabric items' },
+    { name: 'Battery', color: '#DC2626', desc: 'Household batteries and portable battery packs' },
     { name: 'General Waste', color: '#EF4444', desc: 'Mixed or contaminated waste' },
   ]
   return (
@@ -101,9 +102,14 @@ export function Contact() {
     <section id="contact" className="py-16 px-6 bg-gray-50">
       <div className="max-w-2xl mx-auto text-center">
         <h2 className="text-3xl font-bold text-gray-900 mb-4">About This Project</h2>
-        <p className="text-gray-600 mb-6">EcoVision AI is a final-year Master's in Information Technology project demonstrating applied AI, full-stack development, and environmental technology integration.</p>
-        <div className="flex justify-center gap-6 text-sm text-gray-600">
-          <div className="flex items-center gap-2"><Mail size={16} className="text-green-700" />bhavesh@dialphone.com</div>
+        <p className="text-gray-600">
+          EcoVision AI — AI-Powered Waste Management is an academic group project developed for the M.Sc. Information
+          Technology programme. It combines AI-assisted image classification, waste-segregation awareness, recycling
+          guidance and environmental impact tracking to help users make informed disposal choices.
+        </p>
+        <div className="mt-6 text-sm text-gray-600 space-y-1">
+          <p><strong>Developed by:</strong> Manas Pandey and Vishwajeet Harijan</p>
+          <p><strong>Project Guide:</strong> Mrs. Prajakta Patil</p>
         </div>
       </div>
     </section>
