@@ -21,11 +21,15 @@ class DevelopmentConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    # Use MySQL if DATABASE_URL is set, otherwise fall back to SQLite
+    _db_url = os.environ.get('DATABASE_URL')
+    if _db_url and _db_url.startswith('mysql://'):
+        _db_url = _db_url.replace('mysql://', 'mysql+pymysql://', 1)
+    SQLALCHEMY_DATABASE_URI = _db_url or 'sqlite:///ecovision_prod.db'
 
 class TestingConfig(BaseConfig):
     TESTING = True
     NOTIFY_SYNC = True
     SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
     JWT_SECRET_KEY = 'test-secret'
-    RATELIMIT_ENABLED = False  # tests create many accounts quickly; tests/backend/test_rate_limits.py turns it on
+    RATELIMIT_ENABLED = False
