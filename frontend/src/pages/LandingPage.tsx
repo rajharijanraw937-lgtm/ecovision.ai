@@ -28,7 +28,7 @@ function Hero() {
       <div className="max-w-4xl mx-auto">
         <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium mb-6"><Leaf size={16} />AI-Powered Waste Intelligence</div>
         <h1 className="text-5xl font-extrabold text-gray-900 mb-6 leading-tight">Smart Waste Detection &<br /><span className="text-green-700">Recycling Guidance</span></h1>
-        <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Upload an image of any waste item. Our AI identifies the material and provides accurate, category-specific recycling instructions. Find nearby recycling centres and track your environmental contribution.</p>
+        <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Upload an image of a waste item for AI-assisted material classification and category-specific recycling guidance. Find nearby recycling centres and track your recycling activity.</p>
         <div className="flex justify-center gap-4 flex-wrap">
           <Link to="/login" className="btn-primary text-base py-3 px-8">Start Detecting Waste <ChevronRight size={18} /></Link>
           <Link to="/login" className="btn-secondary text-base py-3 px-8">Sign In</Link>
@@ -62,7 +62,7 @@ export default function LandingPage() {
       <Impact />
       <Contact />
       <footer className="bg-green-900 text-green-200 text-center py-6 text-sm">
-        © 2024 EcoVision AI – Smart Waste Detection & Recycling Guidance. Academic project – MIT Information Technology.
+        <p>© {new Date().getFullYear()} EcoVision AI — AI-Powered Waste Management.</p> 
       </footer>
     </div>
   )
