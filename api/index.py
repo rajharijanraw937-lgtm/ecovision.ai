@@ -9,9 +9,16 @@ os.environ.setdefault('JWT_SECRET_KEY', os.environ.get('JWT_SECRET_KEY', 'ecovis
 # SQLite in /tmp (persists within warm instance, re-seeds on cold start)
 os.environ.setdefault('DATABASE_URL', 'sqlite:////tmp/ecovision.db')
 
-from app import create_app, db
-
-app = create_app('production')
+try:
+    from app import create_app, db
+    app = create_app('production')
+except Exception:
+    # ponytail: temporary startup diagnostic; remove once the function boots on Vercel
+    import traceback
+    _tb = traceback.format_exc()
+    def app(environ, start_response):
+        start_response('500 Internal Server Error', [('Content-Type', 'text/plain')])
+        return [_tb.encode()]
 
 def _init_db():
     with app.app_context():
@@ -28,7 +35,11 @@ def _init_db():
         except Exception as e:
             print('Seed error:', e)
 
-_init_db()
-
-# Vercel WSGI handler
-handler = app
+if hasattr(app, 'app_context'):
+    try:
+        _init_db()
+    except Exception:
+        import traceback; _tb = traceback.format_exc()
+        def app(environ, start_response):
+            start_response('500 Internal Server Error', [('Content-Type', 'text/plain')])
+            return [_tb.encode()]

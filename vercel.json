@@ -16,7 +16,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!assets/|sw\\.js|manifest\\.json|favicon\\.svg|.*\\.[\\w]+$).*)",
+      "source": "/((?!api/|assets/).*)",
       "destination": "/index.html"
     }
   ],
