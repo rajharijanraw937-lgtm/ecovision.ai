@@ -14,8 +14,8 @@ OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
 OVERPASS_URLS = [OVERPASS_URL, 'https://z.overpass-api.de/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter',
                  'https://maps.mail.ru/osm/tools/overpass/api/interpreter']  # VK public mirror: up when overpass-api.de refuses
 
-OVERPASS_TIMEOUT_QUERY = 40
-OVERPASS_HTTP_TIMEOUT = 45  # overpass-api.de is often slow under load (observed 35 s for small queries)
+OVERPASS_TIMEOUT_QUERY = 20
+OVERPASS_HTTP_TIMEOUT = 22  # mirrors are raced in parallel; must finish inside Vercel's 30 s function limit
 
 # Simple in-memory TTL caches: key -> (expiry_ts, value)
 _overpass_cache = {}
@@ -95,20 +95,30 @@ def build_overpass_query(lat, lon, radius_m, facility_type):
     return f'[out:json][timeout:{OVERPASS_TIMEOUT_QUERY}];\n(\n  {body}\n);\nout center tags;'
 
 
+def _post_overpass(url, query):
+    resp = requests.post(url, data={'data': query}, headers={'User-Agent': USER_AGENT}, timeout=OVERPASS_HTTP_TIMEOUT)
+    if resp.status_code in (429, 502, 503, 504):
+        raise requests.HTTPError(f'{url} busy ({resp.status_code})')
+    resp.raise_for_status()
+    return resp.json()
+
+
 def fetch_overpass(query):
-    """HTTP call to Overpass with failover across public instances. Isolated for monkeypatching in tests."""
+    """Race all public Overpass instances and return the first good answer. Isolated for monkeypatching in tests."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutureTimeout
+    pool = ThreadPoolExecutor(max_workers=len(OVERPASS_URLS))
+    futures = [pool.submit(_post_overpass, url, query) for url in OVERPASS_URLS]
     last_error = None
-    for attempt, url in enumerate(OVERPASS_URLS):
-        try:
-            resp = requests.post(url, data={'data': query}, headers={'User-Agent': USER_AGENT}, timeout=OVERPASS_HTTP_TIMEOUT)
-            if resp.status_code in (429, 502, 503, 504):  # server busy: back off, then try the next instance
-                last_error = requests.HTTPError(f'{url} busy ({resp.status_code})')
-                time.sleep(1.5 * (attempt + 1))
-                continue
-            resp.raise_for_status()
-            return resp.json()
-        except requests.RequestException as exc:
-            last_error = exc
+    try:
+        for fut in as_completed(futures, timeout=OVERPASS_HTTP_TIMEOUT + 1):
+            try:
+                return fut.result()
+            except (requests.RequestException, ValueError) as exc:
+                last_error = exc
+    except FutureTimeout as exc:
+        last_error = requests.Timeout(f'Overpass did not answer within {OVERPASS_HTTP_TIMEOUT} s: {exc}')
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
     raise last_error
 
 
