@@ -1,0 +1,21 @@
+{
+  "categories": [
+    "battery",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "paper",
+    "plastic",
+    "textile",
+    "trash"
+  ],
+  "num_classes": 9,
+  "dataset_name": "merged",
+  "dataset_size": 12245,
+  "test_size": 1837,
+  "test_accuracy": 0.9635274904735982,
+  "architecture": "MobileNetV2 Transfer Learning (frozen base, head trained on cached features)",
+  "img_size": 224,
+  "input_scale": "[0,1] float32 RGB"
+}

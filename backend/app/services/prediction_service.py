@@ -29,7 +29,7 @@ def _load_thresholds(model_path):
     """Use the thresholds calibrated for this model (ml/evaluation/calibrate.py) when available."""
     global CONFIDENCE_THRESHOLD, MARGIN_THRESHOLD
     try:
-        with open(model_path[:-3] + '_calibration.json') as f:
+        with open(os.path.splitext(model_path)[0] + '_calibration.json') as f:
             cal = json.load(f)
         if cal.get('confidence_threshold') is not None and cal.get('margin_threshold') is not None:
             CONFIDENCE_THRESHOLD, MARGIN_THRESHOLD = float(cal['confidence_threshold']), float(cal['margin_threshold'])
@@ -60,14 +60,18 @@ def get_model():
     model_path = active_model_path() or current_app.config.get('MODEL_PATH', 'ml/saved_models/waste_classifier.h5')
     if not os.path.isabs(model_path):
         model_path = os.path.join(PROJECT_ROOT, model_path)
-    meta_path = model_path.replace('.h5', '_metadata.json')
+    meta_path = os.path.splitext(model_path)[0] + '_metadata.json'
     if os.path.exists(model_path) and os.path.exists(meta_path):
         try:
-            import tensorflow as tf
             with open(meta_path) as f:
                 CATEGORIES = json.load(f)['categories']
             _load_thresholds(model_path)
-            _model = tf.keras.models.load_model(model_path)
+            if model_path.endswith('.tflite'):
+                from app.services.tflite_model import TFLiteModel
+                _model = TFLiteModel(model_path)
+            else:
+                import tensorflow as tf
+                _model = tf.keras.models.load_model(model_path)
             from app.services import ood_service
             ood_service.load(_model, model_path)
             return _model

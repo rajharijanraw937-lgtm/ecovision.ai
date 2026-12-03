@@ -7,6 +7,7 @@ os.environ.setdefault('SECRET_KEY', 'ecovision-vercel-secret-2026-academic-key')
 os.environ.setdefault('JWT_SECRET_KEY', 'ecovision-vercel-jwt-2026-academic-signing')
 # ponytail: SQLite in /tmp is wiped on cold start (admin re-seeded); set DATABASE_URL to a hosted DB for persistence
 os.environ.setdefault('UPLOAD_FOLDER', '/tmp/uploads')
+os.environ.setdefault('MODEL_PATH', 'ml/saved_models/waste_classifier_v4.tflite')
 os.environ.setdefault('DATABASE_URL', 'sqlite:////tmp/ecovision.db')
 
 

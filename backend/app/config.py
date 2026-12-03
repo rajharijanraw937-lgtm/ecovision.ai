@@ -9,7 +9,7 @@ class BaseConfig:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', 'uploads')
     MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 16 * 1024 * 1024))
-    MODEL_PATH = os.environ.get('MODEL_PATH', 'ml/saved_models/waste_classifier_v2.h5')
+    MODEL_PATH = os.environ.get('MODEL_PATH', 'ml/saved_models/waste_classifier_v4.tflite')
     ALLOWED_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp'}
 
 class DevelopmentConfig(BaseConfig):
