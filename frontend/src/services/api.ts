@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { markUtc } from '../utils/utcDates'
 
 const api = axios.create({ baseURL: '/api', timeout: 30000 })
 
@@ -9,7 +10,7 @@ api.interceptors.request.use(config => {
 })
 
 api.interceptors.response.use(
-  r => r,
+  r => { r.data = markUtc(r.data); return r },
   err => {
     // A 401 on login/register means wrong credentials, not an expired session: let the form show the error.
     const isAuthForm = /\/auth\/(login|register)$|\/password-reset\//.test(err.config?.url || '')
