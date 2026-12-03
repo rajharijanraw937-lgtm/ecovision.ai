@@ -1,0 +1,303 @@
+{
+  "target_accuracy_when_confident": 0.97,
+  "confidence_threshold": 0.5,
+  "margin_threshold": 0.1,
+  "coverage": 0.9853,
+  "accuracy_when_confident": 0.9702,
+  "grid": [
+    {
+      "confidence": 0.5,
+      "margin": 0.1,
+      "coverage": 0.9853,
+      "accuracy_when_confident": 0.9702
+    },
+    {
+      "confidence": 0.5,
+      "margin": 0.15,
+      "coverage": 0.9848,
+      "accuracy_when_confident": 0.9701
+    },
+    {
+      "confidence": 0.5,
+      "margin": 0.2,
+      "coverage": 0.9788,
+      "accuracy_when_confident": 0.9739
+    },
+    {
+      "confidence": 0.5,
+      "margin": 0.25,
+      "coverage": 0.975,
+      "accuracy_when_confident": 0.976
+    },
+    {
+      "confidence": 0.5,
+      "margin": 0.3,
+      "coverage": 0.9728,
+      "accuracy_when_confident": 0.9765
+    },
+    {
+      "confidence": 0.5,
+      "margin": 0.35,
+      "coverage": 0.9646,
+      "accuracy_when_confident": 0.9797
+    },
+    {
+      "confidence": 0.5,
+      "margin": 0.4,
+      "coverage": 0.9565,
+      "accuracy_when_confident": 0.9801
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.1,
+      "coverage": 0.9837,
+      "accuracy_when_confident": 0.9701
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.15,
+      "coverage": 0.9837,
+      "accuracy_when_confident": 0.9701
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.2,
+      "coverage": 0.9782,
+      "accuracy_when_confident": 0.9738
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.25,
+      "coverage": 0.975,
+      "accuracy_when_confident": 0.976
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.3,
+      "coverage": 0.9728,
+      "accuracy_when_confident": 0.9765
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.35,
+      "coverage": 0.9646,
+      "accuracy_when_confident": 0.9797
+    },
+    {
+      "confidence": 0.55,
+      "margin": 0.4,
+      "coverage": 0.9565,
+      "accuracy_when_confident": 0.9801
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.1,
+      "coverage": 0.9733,
+      "accuracy_when_confident": 0.9748
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.15,
+      "coverage": 0.9733,
+      "accuracy_when_confident": 0.9748
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.2,
+      "coverage": 0.9733,
+      "accuracy_when_confident": 0.9748
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.25,
+      "coverage": 0.9717,
+      "accuracy_when_confident": 0.9765
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.3,
+      "coverage": 0.9695,
+      "accuracy_when_confident": 0.977
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.35,
+      "coverage": 0.9619,
+      "accuracy_when_confident": 0.9796
+    },
+    {
+      "confidence": 0.6,
+      "margin": 0.4,
+      "coverage": 0.9554,
+      "accuracy_when_confident": 0.9801
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.1,
+      "coverage": 0.9662,
+      "accuracy_when_confident": 0.9769
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.15,
+      "coverage": 0.9662,
+      "accuracy_when_confident": 0.9769
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.2,
+      "coverage": 0.9662,
+      "accuracy_when_confident": 0.9769
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.25,
+      "coverage": 0.9662,
+      "accuracy_when_confident": 0.9769
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.3,
+      "coverage": 0.9662,
+      "accuracy_when_confident": 0.9769
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.35,
+      "coverage": 0.9597,
+      "accuracy_when_confident": 0.9796
+    },
+    {
+      "confidence": 0.65,
+      "margin": 0.4,
+      "coverage": 0.9543,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.1,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.15,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.2,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.25,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.3,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.35,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.4,
+      "coverage": 0.9516,
+      "accuracy_when_confident": 0.98
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.1,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.15,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.2,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.25,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.35,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.4,
+      "coverage": 0.9434,
+      "accuracy_when_confident": 0.9827
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.1,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.15,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.2,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.25,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.3,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.35,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.4,
+      "coverage": 0.9369,
+      "accuracy_when_confident": 0.9849
+    }
+  ]
+}

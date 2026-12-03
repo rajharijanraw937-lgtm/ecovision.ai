@@ -1,0 +1,238 @@
+{
+  "test_size": 1837,
+  "test_accuracy": 0.9635,
+  "per_class": {
+    "battery": 0.993,
+    "cardboard": 0.9845,
+    "glass": 0.9629,
+    "metal": 0.9492,
+    "organic": 0.9865,
+    "paper": 0.9555,
+    "plastic": 0.9208,
+    "textile": 0.9867,
+    "trash": 0.936
+  },
+  "top_confusions": [
+    {
+      "actual": "plastic",
+      "predicted": "glass",
+      "count": 11
+    },
+    {
+      "actual": "glass",
+      "predicted": "organic",
+      "count": 7
+    },
+    {
+      "actual": "paper",
+      "predicted": "cardboard",
+      "count": 6
+    },
+    {
+      "actual": "metal",
+      "predicted": "trash",
+      "count": 4
+    },
+    {
+      "actual": "trash",
+      "predicted": "plastic",
+      "count": 4
+    },
+    {
+      "actual": "glass",
+      "predicted": "metal",
+      "count": 3
+    },
+    {
+      "actual": "metal",
+      "predicted": "glass",
+      "count": 3
+    },
+    {
+      "actual": "plastic",
+      "predicted": "textile",
+      "count": 2
+    }
+  ],
+  "method": "held-out split (seed 42), 3-view test-time augmentation as in the backend",
+  "evaluated_at": "2026-12-03T08:04:02+00:00",
+  "batch_ms_per_image_cpu": 267.0,
+  "classes": [
+    "battery",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "paper",
+    "plastic",
+    "textile",
+    "trash"
+  ],
+  "confusion_matrix": [
+    [
+      141,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      191,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      363,
+      3,
+      7,
+      2,
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      3,
+      168,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      146,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      6,
+      0,
+      1,
+      1,
+      236,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      11,
+      1,
+      0,
+      0,
+      186,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      222,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      4,
+      0,
+      117
+    ]
+  ],
+  "per_class_metrics": {
+    "battery": {
+      "precision": 0.9658,
+      "recall": 0.993,
+      "f1": 0.9792,
+      "support": 142
+    },
+    "cardboard": {
+      "precision": 0.9598,
+      "recall": 0.9845,
+      "f1": 0.972,
+      "support": 194
+    },
+    "glass": {
+      "precision": 0.9603,
+      "recall": 0.9629,
+      "f1": 0.9616,
+      "support": 377
+    },
+    "metal": {
+      "precision": 0.9655,
+      "recall": 0.9492,
+      "f1": 0.9573,
+      "support": 177
+    },
+    "organic": {
+      "precision": 0.9359,
+      "recall": 0.9865,
+      "f1": 0.9605,
+      "support": 148
+    },
+    "paper": {
+      "precision": 0.9793,
+      "recall": 0.9555,
+      "f1": 0.9672,
+      "support": 247
+    },
+    "plastic": {
+      "precision": 0.9688,
+      "recall": 0.9208,
+      "f1": 0.9442,
+      "support": 202
+    },
+    "textile": {
+      "precision": 0.978,
+      "recall": 0.9867,
+      "f1": 0.9823,
+      "support": 225
+    },
+    "trash": {
+      "precision": 0.9435,
+      "recall": 0.936,
+      "f1": 0.9398,
+      "support": 125
+    }
+  },
+  "macro_avg": {
+    "precision": 0.9619,
+    "recall": 0.9639,
+    "f1": 0.9627
+  },
+  "weighted_avg": {
+    "precision": 0.9637,
+    "recall": 0.9635,
+    "f1": 0.9634
+  }
+}
