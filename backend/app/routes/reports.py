@@ -1,3 +1,4 @@
+from app.utils.timefmt import to_ist, now_ist
 from flask import Blueprint, request, make_response
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.models.prediction import Prediction
@@ -34,7 +35,7 @@ def _row(p):
         'recycling_status': STATUS_LABEL[recycling_status(p.predicted_category)],
         'source': p.source,
         'weight_kg': p.weight_kg or '',
-        'created_at': p.created_at.strftime('%Y-%m-%d %H:%M:%S'),
+        'created_at': to_ist(p.created_at).strftime('%Y-%m-%d %H:%M:%S IST'),
     }
 
 
@@ -48,7 +49,7 @@ def export_csv():
         writer.writerow(_row(p))
     response = make_response(output.getvalue())
     response.headers['Content-Type'] = 'text/csv'
-    response.headers['Content-Disposition'] = f'attachment; filename=ecovision_predictions_{datetime.now().strftime("%Y%m%d")}.csv'
+    response.headers['Content-Disposition'] = f'attachment; filename=ecovision_predictions_{now_ist().strftime("%Y%m%d")}.csv'
     return response
 
 
@@ -65,7 +66,7 @@ def export_pdf():
     styles = getSampleStyleSheet()
     filters = ', '.join(f'{k}={request.args[k]}' for k in ('category', 'from', 'to') if request.args.get(k)) or 'none'
     elements = [Paragraph("EcoVision AI - Prediction Report", styles['Title']), Spacer(1, 12),
-                Paragraph(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')} | Filters: {filters} | Records: {len(rows)}", styles['Normal']),
+                Paragraph(f"Generated: {now_ist().strftime('%Y-%m-%d %H:%M')} IST | Filters: {filters} | Records: {len(rows)}", styles['Normal']),
                 Spacer(1, 16)]
     data = [['ID', 'Category', 'Confidence', 'Recycling status', 'Source', 'Date']]
     data += [[str(r['id']), r['predicted_category'] or 'N/A', r['confidence'], r['recycling_status'], r['source'], r['created_at'][:10]] for r in rows]
@@ -78,5 +79,5 @@ def export_pdf():
     doc.build(elements)
     response = make_response(buffer.getvalue())
     response.headers['Content-Type'] = 'application/pdf'
-    response.headers['Content-Disposition'] = f'attachment; filename=ecovision_report_{datetime.now().strftime("%Y%m%d")}.pdf'
+    response.headers['Content-Disposition'] = f'attachment; filename=ecovision_report_{now_ist().strftime("%Y%m%d")}.pdf'
     return response

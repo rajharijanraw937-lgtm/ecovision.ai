@@ -1,3 +1,4 @@
+from app.utils.timefmt import now_ist
 """Monthly "My Recycling Report": JSON preview + downloadable PDF."""
 import io
 from datetime import datetime
@@ -43,7 +44,7 @@ def pdf():
     st, buf = getSampleStyleSheet(), io.BytesIO()
     a, rc, imp = r['analyzed'], r['recycled'], r['impact']
     el = [Paragraph(f"EcoVision AI — My Recycling Report ({r['month']})", st['Title']),
-          Paragraph(f"Generated {datetime.now().strftime('%Y-%m-%d %H:%M')}", st['Normal']), Spacer(1, 10),
+          Paragraph(f"Generated {now_ist().strftime('%Y-%m-%d %H:%M')} IST", st['Normal']), Spacer(1, 10),
           Paragraph(f"Waste analysed by AI: {a['total']} images ({a['confident']} confident)", st['Heading3'])]
     if a['by_category']:
         el.append(_table([[c, str(n)] for c, n in a['by_category'].items()], ['Category', 'Analyses']))

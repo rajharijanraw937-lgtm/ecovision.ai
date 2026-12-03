@@ -1,3 +1,4 @@
+from app.utils.timefmt import to_ist
 """Admin CSV reports: predictions in a range (default last N days) and the bucketed analytics series — real DB rows."""
 import csv
 import io
@@ -31,9 +32,9 @@ def predictions_csv(admin):
     rows = Prediction.query.filter(Prediction.created_at >= start, Prediction.created_at < end).order_by(Prediction.created_at).all()
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(['id', 'created_at_utc', 'user_id', 'source', 'predicted_category', 'confidence_pct', 'is_confident', 'weight_kg'])
+    w.writerow(['id', 'created_at_ist', 'user_id', 'source', 'predicted_category', 'confidence_pct', 'is_confident', 'weight_kg'])
     for p in rows:
-        w.writerow([p.id, p.created_at.isoformat(timespec='seconds'), p.user_id, p.source, p.predicted_category, round(p.confidence * 100, 2) if p.confidence is not None else '', p.is_confident, p.weight_kg])
+        w.writerow([p.id, to_ist(p.created_at).isoformat(timespec='seconds'), p.user_id, p.source, p.predicted_category, round(p.confidence * 100, 2) if p.confidence is not None else '', p.is_confident, p.weight_kg])
     log_activity(admin.id, 'admin_export_predictions', 'prediction', None, {'from': start.isoformat(), 'to': end.isoformat(), 'rows': len(rows)})
     return Response(buf.getvalue(), mimetype='text/csv',
                     headers={'Content-Disposition': 'attachment; filename=ecovision_predictions.csv'})

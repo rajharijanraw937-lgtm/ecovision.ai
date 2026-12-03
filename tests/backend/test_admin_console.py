@@ -112,6 +112,6 @@ def test_admin_csv_export_is_admin_only_and_real(client):
     assert client.get('/api/admin/export/predictions.csv', headers=u).status_code == 403
     r = client.get('/api/admin/export/predictions.csv', headers=a)
     lines = r.data.decode().strip().splitlines()
-    assert r.mimetype == 'text/csv' and lines[0].startswith('id,created_at_utc') and len(lines) == 2
+    assert r.mimetype == 'text/csv' and lines[0].startswith('id,created_at_ist') and len(lines) == 2
     assert ',camera,glass,87.35,True,' in lines[1]
     assert client.get('/api/admin/overview', headers=a).json['data']['series']['uncertain_30d'][-1]['count'] == 0

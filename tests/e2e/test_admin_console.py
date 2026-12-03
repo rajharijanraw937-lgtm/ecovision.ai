@@ -111,7 +111,7 @@ def test_new_dashboard_buttons(page_factory):
     with page.expect_download() as dl:
         page.get_by_role('button', name='Export Report (CSV)').click()
     path = dl.value.path()
-    assert open(path).readline().startswith('id,created_at_utc,user_id')
+    assert open(path).readline().startswith('id,created_at_ist,user_id')
     page.get_by_text('Report downloaded').wait_for()
     page.get_by_role('button', name='Add Recycling Centre').click()
     page.get_by_role('dialog', name='Add centre').wait_for()
