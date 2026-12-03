@@ -30,8 +30,9 @@ def _gather(lat, lon, radius_km, facility_type):
     except OverpassError as exc:
         if exc.stale:  # public server busy: better to show the last good result than an empty map
             osm_places, age = exc.stale
-            used.append(f'saved OpenStreetMap results ({age} min old)')
-            stale_note = f'The public map server is busy, so these are saved results from {age} min ago.'
+            when = f'{age // 1440} day(s) ago' if age >= 1440 else f'{age} min ago'
+            used.append(f'saved OpenStreetMap results ({when})')
+            stale_note = f'The public map server is busy, so these are saved OpenStreetMap results from {when}.'
         else:
             osm_places = []
             warnings.append('OpenStreetMap (Overpass) did not respond in time. Please try again shortly.')

@@ -5,7 +5,7 @@ admin-curated RecyclingCentre DB table. Nothing here is invented.
 """
 import time
 import requests
-from app.services import osm_last_good
+from app.services import osm_last_good, osm_snapshot
 from app.services.osm_normalize import haversine_km, normalize_element  # noqa: F401  (re-exported)
 
 USER_AGENT = 'EcoVisionAI/1.0 (academic project)'
@@ -14,8 +14,8 @@ OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
 OVERPASS_URLS = [OVERPASS_URL, 'https://z.overpass-api.de/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter',
                  'https://maps.mail.ru/osm/tools/overpass/api/interpreter']  # VK public mirror: up when overpass-api.de refuses
 
-OVERPASS_TIMEOUT_QUERY = 20
-OVERPASS_HTTP_TIMEOUT = 22  # mirrors are raced in parallel; must finish inside Vercel's 30 s function limit
+OVERPASS_TIMEOUT_QUERY = 15
+OVERPASS_HTTP_TIMEOUT = 15  # mirrors are raced in parallel; must finish inside Vercel's 30 s function limit
 
 # Simple in-memory TTL caches: key -> (expiry_ts, value)
 _overpass_cache = {}
@@ -129,11 +129,16 @@ def search_nearby(lat, lon, radius_km, facility_type):
     if cached is not None:
         return cached
     query = build_overpass_query(lat, lon, radius_m, facility_type)
+    from flask import g, has_request_context
     try:
+        if has_request_context() and g.get('overpass_down'):  # already failed this request: don't wait again while widening
+            raise OverpassError('Overpass unavailable (skipped after earlier failure in this request)')
         raw = fetch_overpass(query)
     except Exception as exc:
+        if has_request_context():
+            g.overpass_down = True
         err = OverpassError(str(exc))
-        err.stale = osm_last_good.get(cache_key)
+        err.stale = osm_last_good.get(cache_key) or osm_snapshot.search(lat, lon, radius_km, _filters_for_type(facility_type))
         raise err from exc
     elements = raw.get('elements', [])
     places = []

@@ -98,10 +98,28 @@ def test_nearby_overpass_failure_returns_502(client, monkeypatch):
         raise Exception('timeout')
 
     osm_service.osm_last_good.clear()  # no saved result -> must be a clean 502
+    monkeypatch.setattr(osm_service.osm_snapshot, 'search', lambda *a: None)
     monkeypatch.setattr(osm_service, 'fetch_overpass', raise_error)
     res = client.get(f'/api/places/nearby?lat={PUNE_LAT}&lon={PUNE_LON}')
     assert res.status_code == 502
     assert json.loads(res.data)['success'] is False
+
+
+def test_nearby_overpass_failure_uses_bundled_snapshot(client, monkeypatch):
+    calls = []
+
+    def raise_error(query):
+        calls.append(query)
+        raise Exception('timeout')
+
+    osm_service.osm_last_good.clear()
+    monkeypatch.setattr(osm_service, 'fetch_overpass', raise_error)
+    res = client.get('/api/places/nearby?lat=19.076&lon=72.877&type=plastic')  # Mumbai
+    body = json.loads(res.data)
+    assert res.status_code == 200
+    assert body['data']['places']
+    assert 'saved OpenStreetMap results' in body['data']['warning']
+    assert len(calls) == 1  # widening must not wait on Overpass again in the same request
 
 
 def test_nearby_empty_result_has_clear_message(client, monkeypatch):
