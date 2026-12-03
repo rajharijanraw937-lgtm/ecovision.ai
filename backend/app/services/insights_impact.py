@@ -1,4 +1,5 @@
 """Impact maths from real user data: logged weights (EnvironmentalRecord) + weights set on predictions."""
+from app.utils.timefmt import local, utc, local_now
 from collections import defaultdict
 from datetime import datetime
 from app.models.environmental import EnvironmentalRecord
@@ -11,9 +12,9 @@ def _weight_rows(user_id, start=None, end=None):
     rq = EnvironmentalRecord.query.filter_by(user_id=user_id)
     pq = Prediction.query.filter(Prediction.user_id == user_id, Prediction.weight_kg > 0, Prediction.is_confident.is_(True))
     if start:
-        rq, pq = rq.filter(EnvironmentalRecord.recorded_at >= start), pq.filter(Prediction.created_at >= start)
+        rq, pq = rq.filter(EnvironmentalRecord.recorded_at >= utc(start)), pq.filter(Prediction.created_at >= utc(start))
     if end:
-        rq, pq = rq.filter(EnvironmentalRecord.recorded_at < end), pq.filter(Prediction.created_at < end)
+        rq, pq = rq.filter(EnvironmentalRecord.recorded_at < utc(end)), pq.filter(Prediction.created_at < utc(end))
     for r in rq.all():
         yield r.category, r.weight_kg or 0, r.recorded_at
     for p in pq.all():
@@ -46,11 +47,11 @@ def month_start(dt, back=0):
 
 
 def monthly_series(user_id, months=12):
-    now = datetime.utcnow()
+    now = local_now()
     start = month_start(now, months - 1)
     buckets = {month_start(now, i).strftime('%Y-%m'): {'kg': 0.0, 'co2e_kg': 0.0} for i in range(months)}
     for mat, kg, ts in _weight_rows(user_id, start):
-        key = ts.strftime('%Y-%m')
+        key = local(ts).strftime('%Y-%m')
         if key in buckets:
             buckets[key]['kg'] += kg
             co2 = estimate_impact_for_weight(mat, kg)['co2e_kg']

@@ -1,4 +1,5 @@
 """Dashboard + profile statistics, analytics with date filters — all computed from the user's own data."""
+from app.utils.timefmt import local_now
 from datetime import datetime, timedelta
 from app.services.quick_tips import get_quick_tip
 from flask import Blueprint, request
@@ -30,7 +31,7 @@ def dashboard():
         'weekly': st.weekly(rows),
         'monthly': st.monthly(rows),
         'recent': [{**p.to_dict(), 'status': recycling_status(p.predicted_category if p.is_confident else 'uncertain')} for p in recent],
-        'tip': get_tip_for_date(datetime.utcnow().date()),
+        'tip': get_tip_for_date(local_now().date()),
         'latest_tip': get_quick_tip(recent[0].predicted_category) if recent and recent[0].is_confident else None,
     })
 
@@ -40,7 +41,7 @@ def dashboard():
 def analytics():
     """?from=YYYY-MM-DD&to=YYYY-MM-DD (inclusive). Defaults to the last 30 days."""
     try:
-        end = datetime.fromisoformat(request.args['to']) + timedelta(days=1) if request.args.get('to') else datetime.utcnow() + timedelta(days=1)
+        end = datetime.fromisoformat(request.args['to']) + timedelta(days=1) if request.args.get('to') else local_now() + timedelta(days=1)
         start = datetime.fromisoformat(request.args['from']) if request.args.get('from') else end - timedelta(days=31)
     except ValueError:
         return error_response('Dates must be YYYY-MM-DD', 422)

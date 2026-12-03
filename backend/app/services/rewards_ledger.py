@@ -1,4 +1,5 @@
 """Core points-ledger helpers. Balance is always derived, never stored mutably."""
+from app.utils.timefmt import utc, local_midnight
 from datetime import datetime, timedelta
 from app import db
 from app.models.rewards import PointsLedger
@@ -29,7 +30,7 @@ def get_points_since(user_id, since_dt):
 
 def get_points_today(user_id, positive_only_reason=None):
     """Sum of positive detection points awarded today (UTC), used for the daily cap."""
-    today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    today_start = utc(local_midnight())
     q = PointsLedger.query.filter(
         PointsLedger.user_id == user_id,
         PointsLedger.created_at >= today_start,

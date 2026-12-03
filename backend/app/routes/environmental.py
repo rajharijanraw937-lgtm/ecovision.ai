@@ -1,3 +1,4 @@
+from app.utils.timefmt import local_now
 from datetime import datetime, timedelta
 from flask import Blueprint, request
 from flask_jwt_extended import jwt_required, get_jwt_identity
@@ -31,7 +32,7 @@ def get_impact():
     uid = _uid()
     start, end = _range()
     goal = ImpactGoal.query.filter_by(user_id=uid).first()
-    this_month = ii.impact(uid, ii.month_start(datetime.utcnow()))
+    this_month = ii.impact(uid, ii.month_start(local_now()))
     return success_response('Impact retrieved', {
         **ii.impact(uid, start, end),
         'monthly': ii.monthly_series(uid),
@@ -84,7 +85,7 @@ def add_record():
         when = datetime.fromisoformat(data['disposed_on']) if data.get('disposed_on') else datetime.utcnow()
     except (TypeError, ValueError):
         return error_response('quantity must be a whole number and disposed_on a date (YYYY-MM-DD)', 422)
-    if (qty is not None and not 0 < qty <= 10000) or when.date() > datetime.utcnow().date():
+    if (qty is not None and not 0 < qty <= 10000) or when.date() > local_now().date():
         return error_response('quantity must be 1-10000 and the disposal date cannot be in the future', 422)
     record = EnvironmentalRecord(user_id=_uid(), category=data['category'], weight_kg=kg, notes=(data.get('notes') or '')[:500],
                                  method=method, quantity=qty, recorded_at=when, prediction_id=data.get('prediction_id'))

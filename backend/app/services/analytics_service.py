@@ -1,4 +1,5 @@
 """Series/aggregation helpers for the admin Analytics & Reports feature — everything derived from real DB rows."""
+from app.utils.timefmt import local, utc
 from collections import defaultdict
 from app.models.user import User
 from app.models.prediction import Prediction
@@ -12,9 +13,9 @@ __all__ = ['parse_range', 'parse_granularity', 'build_series', 'totals_from_seri
 
 def _weight_rows(start, end):
     """All (material, kg, timestamp) across every user, mirroring insights_impact._weight_rows but platform-wide."""
-    rq = EnvironmentalRecord.query.filter(EnvironmentalRecord.recorded_at >= start, EnvironmentalRecord.recorded_at < end)
+    rq = EnvironmentalRecord.query.filter(EnvironmentalRecord.recorded_at >= utc(start), EnvironmentalRecord.recorded_at < utc(end))
     pq = Prediction.query.filter(Prediction.weight_kg > 0, Prediction.is_confident.is_(True),
-                                  Prediction.created_at >= start, Prediction.created_at < end)
+                                  Prediction.created_at >= utc(start), Prediction.created_at < utc(end))
     for r in rq.all():
         yield r.category, r.weight_kg or 0, r.recorded_at
     for p in pq.all():
@@ -26,9 +27,9 @@ def build_series(start, end, granularity):
     buckets = {k: {'predictions': 0, 'uncertain': 0, 'signups': 0, 'recycled_kg': 0.0} for k in keys}
 
     def _find(dt):
-        return bucket_start(dt, granularity)
+        return bucket_start(local(dt), granularity)
 
-    for p in Prediction.query.filter(Prediction.created_at >= start, Prediction.created_at < end).all():
+    for p in Prediction.query.filter(Prediction.created_at >= utc(start), Prediction.created_at < utc(end)).all():
         b = buckets.get(_find(p.created_at))
         if b is None:
             continue
@@ -36,7 +37,7 @@ def build_series(start, end, granularity):
         if not p.is_confident:
             b['uncertain'] += 1
 
-    for u in User.query.filter(User.created_at >= start, User.created_at < end).all():
+    for u in User.query.filter(User.created_at >= utc(start), User.created_at < utc(end)).all():
         b = buckets.get(_find(u.created_at))
         if b is not None:
             b['signups'] += 1
@@ -66,7 +67,7 @@ def totals_from_series(series):
 
 def top_categories(start, end, limit=10):
     counts = defaultdict(int)
-    q = Prediction.query.filter(Prediction.created_at >= start, Prediction.created_at < end, Prediction.is_confident.is_(True))
+    q = Prediction.query.filter(Prediction.created_at >= utc(start), Prediction.created_at < utc(end), Prediction.is_confident.is_(True))
     for p in q.all():
         counts[p.predicted_category] += 1
     ordered = sorted(counts.items(), key=lambda kv: -kv[1])[:limit]
@@ -75,11 +76,11 @@ def top_categories(start, end, limit=10):
 
 def sources(start, end):
     counts = defaultdict(int)
-    for p in Prediction.query.filter(Prediction.created_at >= start, Prediction.created_at < end).all():
+    for p in Prediction.query.filter(Prediction.created_at >= utc(start), Prediction.created_at < utc(end)).all():
         counts[p.source or 'upload'] += 1
     return [{'source': s, 'count': n} for s, n in counts.items()]
 
 
 def active_users(start, end):
-    rows = Prediction.query.filter(Prediction.created_at >= start, Prediction.created_at < end).with_entities(Prediction.user_id).distinct().all()
+    rows = Prediction.query.filter(Prediction.created_at >= utc(start), Prediction.created_at < utc(end)).with_entities(Prediction.user_id).distinct().all()
     return len(rows)

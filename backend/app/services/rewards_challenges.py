@@ -1,4 +1,5 @@
 """Daily/weekly challenges computed from real prediction data, with idempotent bonus awards."""
+from app.utils.timefmt import utc, local_now, local_midnight
 from datetime import datetime, timedelta
 from app.models.prediction import Prediction
 from app.models.rewards import ChallengeCompletion
@@ -10,11 +11,11 @@ CATEGORIES = ['plastic', 'paper', 'metal', 'glass', 'cardboard', 'organic', 'tex
 
 
 def _day_key(dt=None):
-    return (dt or datetime.utcnow()).strftime('%Y-%m-%d')
+    return (dt or local_now()).strftime('%Y-%m-%d')
 
 
 def _week_key(dt=None):
-    dt = dt or datetime.utcnow()
+    dt = dt or local_now()
     y, w, _ = dt.isocalendar()
     return f'{y}-W{w:02d}'
 
@@ -40,12 +41,12 @@ def _weekly_challenge_def(week_key):
 
 
 def _day_start():
-    return datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    return utc(local_midnight())
 
 
 def _week_start():
-    now = datetime.utcnow()
-    return (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    now = local_midnight()
+    return utc(now - timedelta(days=now.weekday()))
 
 
 def _maybe_award(user_id, challenge_code, period_key, bonus):

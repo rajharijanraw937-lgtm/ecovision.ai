@@ -1,4 +1,5 @@
 """Admin overview: platform KPIs, 30-day activity series, work queues and system health — all from the database."""
+from app.utils.timefmt import local, utc, local_now, local_midnight
 from collections import Counter
 from datetime import datetime, timedelta
 from app.models.user import User
@@ -20,8 +21,8 @@ URL_PREFIX = '/api/admin/overview'
 
 
 def _daily(rows, days, attr='created_at'):
-    start = (datetime.utcnow() - timedelta(days=days - 1)).date()
-    counts = Counter(getattr(r, attr).date() for r in rows)
+    start = (local_now() - timedelta(days=days - 1)).date()
+    counts = Counter(local(getattr(r, attr)).date() for r in rows)
     return [{'date': (start + timedelta(days=i)).isoformat(), 'count': counts.get(start + timedelta(days=i), 0)} for i in range(days)]
 
 
@@ -29,7 +30,7 @@ def _daily(rows, days, attr='created_at'):
 @admin_required
 def overview(admin):
     now = datetime.utcnow()
-    since30, since7, today = now - timedelta(days=30), now - timedelta(days=7), now.replace(hour=0, minute=0, second=0, microsecond=0)
+    since30, since7, today = now - timedelta(days=30), now - timedelta(days=7), utc(local_midnight())
     preds30 = Prediction.query.filter(Prediction.created_at >= since30).all()
     users30 = User.query.filter(User.created_at >= since30).all()
     active7 = {p.user_id for p in Prediction.query.filter(Prediction.created_at >= since7).all()}

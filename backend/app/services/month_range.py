@@ -1,10 +1,11 @@
 """Parse a YYYY-MM month into [start, end) datetimes."""
+from app.utils.timefmt import local_now
 from datetime import datetime
 
 
 def parse(month):
     """Return (start, end) for 'YYYY-MM' (default: current month) or None if invalid."""
-    month = month or datetime.utcnow().strftime('%Y-%m')
+    month = month or local_now().strftime('%Y-%m')
     try:
         start = datetime.strptime(month, '%Y-%m')
     except ValueError:

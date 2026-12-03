@@ -1,4 +1,5 @@
 """Detection statistics computed from the user's Prediction rows (no hardcoded numbers)."""
+from app.utils.timefmt import local, utc, local_now
 from collections import Counter
 from datetime import datetime, timedelta
 from app.models.prediction import Prediction
@@ -10,9 +11,9 @@ WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 def predictions(user_id, start=None, end=None):
     q = Prediction.query.filter_by(user_id=user_id)
     if start:
-        q = q.filter(Prediction.created_at >= start)
+        q = q.filter(Prediction.created_at >= utc(start))
     if end:
-        q = q.filter(Prediction.created_at < end)
+        q = q.filter(Prediction.created_at < utc(end))
     return q.order_by(Prediction.created_at.asc()).all()
 
 
@@ -41,19 +42,19 @@ def daily(rows, start, end):
         days[d.isoformat()] = 0
         d += timedelta(days=1)
     for p in rows:
-        k = p.created_at.date().isoformat()
+        k = local(p.created_at).date().isoformat()
         if k in days:
             days[k] += 1
     return [{'date': k, 'count': v} for k, v in days.items()]
 
 
 def weekly(rows, weeks=8):
-    today = datetime.utcnow().date()
+    today = local_now().date()
     monday = today - timedelta(days=today.weekday())
     starts = [monday - timedelta(weeks=i) for i in range(weeks - 1, -1, -1)]
     out = {s.isoformat(): {'week': s.isoformat(), 'total': 0, 'recyclable': 0} for s in starts}
     for p in rows:
-        d = p.created_at.date()
+        d = local(p.created_at).date()
         key = (d - timedelta(days=d.weekday())).isoformat()
         if key in out:
             out[key]['total'] += 1
@@ -62,7 +63,7 @@ def weekly(rows, weeks=8):
 
 
 def monthly(rows, months=12):
-    now = datetime.utcnow()
+    now = local_now()
     keys = []
     y, m = now.year, now.month
     for _ in range(months):
@@ -72,7 +73,7 @@ def monthly(rows, months=12):
             y, m = y - 1, 12
     out = {k: {'month': k, 'total': 0, 'recyclable': 0} for k in reversed(keys)}
     for p in rows:
-        k = p.created_at.strftime('%Y-%m')
+        k = local(p.created_at).strftime('%Y-%m')
         if k in out:
             out[k]['total'] += 1
             out[k]['recyclable'] += classify_category(_cat(p)) == 'recyclable'

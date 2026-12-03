@@ -1,4 +1,5 @@
 """Date range and time-bucket helpers for the admin Analytics & Reports feature."""
+from app.utils.timefmt import local_now
 from datetime import datetime, timedelta
 
 DEFAULT_DAYS = 30
@@ -8,7 +9,7 @@ GRANULARITIES = ('day', 'week', 'month')
 
 def parse_range(from_str, to_str):
     """Parse/validate from & to (YYYY-MM-DD, inclusive). Returns (start, end_exclusive) datetimes or raises ValueError."""
-    now = datetime.utcnow()
+    now = local_now()
     if to_str:
         try:
             end_date = datetime.strptime(to_str, '%Y-%m-%d')

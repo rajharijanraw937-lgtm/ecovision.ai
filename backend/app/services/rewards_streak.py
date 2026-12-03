@@ -1,4 +1,5 @@
 """Consecutive-day (UTC) detection streak computation, derived from Prediction rows."""
+from app.utils.timefmt import local, local_now
 from datetime import timedelta
 from app.models.prediction import Prediction
 
@@ -6,7 +7,7 @@ from app.models.prediction import Prediction
 def get_confident_detection_dates(user_id):
     """Return a sorted set of distinct UTC dates with >=1 confident detection."""
     rows = Prediction.query.filter_by(user_id=user_id, is_confident=True).all()
-    return sorted({p.created_at.date() for p in rows})
+    return sorted({local(p.created_at).date() for p in rows})
 
 
 def compute_streaks(user_id):
@@ -27,7 +28,7 @@ def compute_streaks(user_id):
         best = max(best, run)
 
     from datetime import datetime
-    today = datetime.utcnow().date()
+    today = local_now().date()
     last = dates[-1]
     if last != today and last != today - timedelta(days=1):
         current = 0

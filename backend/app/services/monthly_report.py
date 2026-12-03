@@ -1,4 +1,5 @@
 """My Recycling Report: one month of real activity — AI analyses, logged recycling, goals and estimated impact."""
+from app.utils.timefmt import utc
 from collections import Counter, defaultdict
 from app.models.prediction import Prediction
 from app.models.environmental import EnvironmentalRecord
@@ -8,9 +9,9 @@ from app.routes.goals import with_progress
 
 
 def build(uid, start, end):
-    preds = Prediction.query.filter(Prediction.user_id == uid, Prediction.created_at >= start, Prediction.created_at < end).all()
-    recs = EnvironmentalRecord.query.filter(EnvironmentalRecord.user_id == uid, EnvironmentalRecord.recorded_at >= start,
-                                            EnvironmentalRecord.recorded_at < end).order_by(EnvironmentalRecord.recorded_at).all()
+    preds = Prediction.query.filter(Prediction.user_id == uid, Prediction.created_at >= utc(start), Prediction.created_at < utc(end)).all()
+    recs = EnvironmentalRecord.query.filter(EnvironmentalRecord.user_id == uid, EnvironmentalRecord.recorded_at >= utc(start),
+                                            EnvironmentalRecord.recorded_at < utc(end)).order_by(EnvironmentalRecord.recorded_at).all()
     by_cat = Counter(p.predicted_category or 'uncertain' for p in preds)
     kg, items, methods = defaultdict(float), defaultdict(int), Counter()
     for r in recs:

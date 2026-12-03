@@ -1,3 +1,5 @@
+from app.utils.timefmt import local
+from collections import Counter
 from flask import Blueprint, request
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.models.prediction import Prediction
@@ -27,11 +29,7 @@ def trends():
     user_id = int(get_jwt_identity())
     days = request.args.get('days', 30, type=int)
     since = datetime.utcnow() - timedelta(days=days)
-    daily = db.session.query(
-        func.date(Prediction.created_at).label('date'),
-        func.count(Prediction.id).label('count')
-    ).filter(
-        Prediction.user_id == user_id,
-        Prediction.created_at >= since
-    ).group_by(func.date(Prediction.created_at)).order_by('date').all()
-    return success_response('Trend data', [{'date': str(d.date), 'count': d.count} for d in daily])
+    rows = Prediction.query.with_entities(Prediction.created_at).filter(
+        Prediction.user_id == user_id, Prediction.created_at >= since).all()
+    counts = Counter(local(r.created_at).date().isoformat() for r in rows)
+    return success_response('Trend data', [{'date': d, 'count': n} for d, n in sorted(counts.items())])

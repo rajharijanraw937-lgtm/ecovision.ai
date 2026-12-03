@@ -1,3 +1,4 @@
+from app.utils.timefmt import utc
 from app.utils.timefmt import to_ist
 """Admin CSV reports: predictions in a range (default last N days) and the bucketed analytics series — real DB rows."""
 import csv
@@ -16,7 +17,8 @@ URL_PREFIX = '/api/admin/export'
 def _predictions_range(args):
     """from/to (YYYY-MM-DD) take priority over days; default days=30 window if neither is given."""
     if args.get('from') or args.get('to'):
-        return svc.parse_range(args.get('from'), args.get('to'))
+        start, end = svc.parse_range(args.get('from'), args.get('to'))
+        return utc(start), utc(end)
     days = max(1, min(args.get('days', 30, type=int), 365))
     end = datetime.utcnow()
     return end - timedelta(days=days), end
