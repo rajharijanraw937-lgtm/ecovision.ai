@@ -131,7 +131,8 @@ def search_nearby(lat, lon, radius_km, facility_type):
     query = build_overpass_query(lat, lon, radius_m, facility_type)
     from flask import g, has_request_context
     try:
-        if has_request_context() and g.get('overpass_down'):  # already failed this request: don't wait again while widening
+        # already failed, or already spent 12 s, in this request: don't wait on Overpass again while widening
+        if has_request_context() and (g.get('overpass_down') or time.time() - g.setdefault('overpass_t0', time.time()) > 12):
             raise OverpassError('Overpass unavailable (skipped after earlier failure in this request)')
         raw = fetch_overpass(query)
     except Exception as exc:
