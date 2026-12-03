@@ -2,6 +2,7 @@
 import os
 from datetime import datetime, timedelta
 from flask import Blueprint, request, send_file
+from app.services import image_store
 from app import db
 from app.models.user import User
 from app.models.prediction import Prediction
@@ -16,7 +17,7 @@ URL_PREFIX = '/api/admin/predictions-manage'
 def _row(p, emails):
     fb = PredictionFeedback.query.filter_by(prediction_id=p.id).first()
     return {**p.to_dict(), 'user_id': p.user_id, 'user_email': emails.get(p.user_id),
-            'has_image': bool(p.image_path and os.path.isfile(p.image_path)), 'correction': fb.correct_category if fb else None}
+            'has_image': image_store.has_image(p), 'correction': fb.correct_category if fb else None}
 
 
 @blueprint.route('', methods=['GET'])
@@ -51,9 +52,7 @@ def list_predictions(admin):
 @admin_required
 def image(admin, pid):
     p = Prediction.query.get_or_404(pid)
-    if not p.image_path or not os.path.isfile(p.image_path):
-        return error_response('Image not found', 404)
-    return send_file(os.path.abspath(p.image_path))
+    return image_store.response(p) or error_response('Image not found', 404)
 
 
 @blueprint.route('/<int:pid>', methods=['DELETE'])

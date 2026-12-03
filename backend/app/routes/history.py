@@ -2,6 +2,7 @@
 import os
 from datetime import datetime, timedelta
 from flask import Blueprint, request, send_file
+from app.services import image_store
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app import db
 from app.models.prediction import Prediction
@@ -25,7 +26,7 @@ def serialize(p):
     d = p.to_dict()
     d['status'] = recycling_status(p.predicted_category)
     d['disposal'] = disposal_text(p.predicted_category)
-    d['has_image'] = bool(p.image_path and os.path.exists(p.image_path))
+    d['has_image'] = image_store.has_image(p)
     return d
 
 
@@ -73,9 +74,8 @@ def detail(pid):
 def image(pid):
     p = _own(pid)
     # Only ever serve the path stored server-side at upload time; no user-supplied path reaches send_file.
-    if not p or not p.image_path or not os.path.isfile(p.image_path):
-        return error_response('Image not found', 404)
-    return send_file(os.path.abspath(p.image_path))
+    resp = image_store.response(p) if p else None
+    return resp or error_response('Image not found', 404)
 
 
 @blueprint.route('/<int:pid>/weight', methods=['PUT'])

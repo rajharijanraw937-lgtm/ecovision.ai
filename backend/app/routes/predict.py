@@ -44,6 +44,11 @@ def predict_image():
     )
     db.session.add(prediction)
     db.session.commit()
+    try:
+        from app.services import image_store
+        image_store.save(prediction.id, filepath)
+    except Exception:
+        db.session.rollback()  # the photo copy is best-effort; never fail the prediction for it
     log_activity(user_id, 'predict_image', 'prediction', prediction.id)
     reward = None
     try:
@@ -82,6 +87,11 @@ def predict_frame():
     )
     db.session.add(prediction)
     db.session.commit()
+    try:
+        from app.services import image_store
+        image_store.save(prediction.id, filepath)
+    except Exception:
+        db.session.rollback()  # the photo copy is best-effort; never fail the prediction for it
     reward = None
     try:
         from app.services import rewards_service
